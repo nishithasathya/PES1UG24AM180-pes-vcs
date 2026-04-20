@@ -1,0 +1,37 @@
+$ ../../pes init
+Initialized empty PES repository in .pes/
+
+$ echo "Hello" > hello.txt
+$ ../../pes add hello.txt
+$ ../../pes commit -m "Initial commit"
+Committed: 3f852e46529d... Initial commit
+
+$ echo "World" >> hello.txt
+$ ../../pes add hello.txt
+$ ../../pes commit -m "Add world"
+Committed: 804f7a245383... Add world
+
+$ echo "Goodbye" > bye.txt
+$ ../../pes add bye.txt
+$ ../../pes commit -m "Add farewell"
+Committed: 1b1b2827a6f8... Add farewell
+
+$ ../../pes log
+commit 1b1b2827a6f88d60454106bae43528b25187012398781f107f1ede04a8cb4306
+Author: Nishitha S. <PES1UG24AM180>
+Date:   1776659582
+
+    Add farewell
+
+commit 804f7a245383bb77b858e4a6d8b4e032028772a0edf91675ad54fd730bc463d6
+Author: Nishitha S. <PES1UG24AM180>
+Date:   1776659582
+
+    Add world
+
+commit 3f852e46529dfdc4029aa464fa019df4ba3f06d4182c781830bee11af5516725
+Author: Nishitha S. <PES1UG24AM180>
+Date:   1776659582
+
+    Initial commit
+
