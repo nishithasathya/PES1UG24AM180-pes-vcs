@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="264" viewBox="0 0 1400 264">
+  <rect width="100%" height="100%" fill="#0f172a"/>
+  <rect x="12" y="12" width="1376" height="240" rx="14" fill="#111827" stroke="#334155"/>
+  <text x="24" y="28" fill="#93c5fd" font-family="Menlo, Monaco, monospace" font-size="12">2A.txt</text>
+  <g font-family="Menlo, Monaco, monospace" font-size="16"><text x="24" y="40" fill="#e5e7eb">$ env LIBRARY_PATH=/Users/nishitha/Documents/Codex/2026-04-20-building-pes-vcs-a-version-control/PES1UG24AM180-pes-vcs/.local-lib make test_tree</text><text x="24" y="64" fill="#e5e7eb">make: `test_tree&#x27; is up to date.</text><text x="24" y="88" fill="#e5e7eb"></text><text x="24" y="112" fill="#e5e7eb">$ ./test_tree</text><text x="24" y="136" fill="#e5e7eb">Serialized tree: 139 bytes</text><text x="24" y="160" fill="#e5e7eb">PASS: tree serialize/parse roundtrip</text><text x="24" y="184" fill="#e5e7eb">PASS: tree deterministic serialization</text><text x="24" y="208" fill="#e5e7eb"></text><text x="24" y="232" fill="#e5e7eb">All Phase 2 tests passed.</text></g>
+</svg>
