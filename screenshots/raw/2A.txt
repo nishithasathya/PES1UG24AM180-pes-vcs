@@ -1,0 +1,9 @@
+$ env LIBRARY_PATH=/Users/nishitha/Documents/Codex/2026-04-20-building-pes-vcs-a-version-control/PES1UG24AM180-pes-vcs/.local-lib make test_tree
+make: `test_tree' is up to date.
+
+$ ./test_tree
+Serialized tree: 139 bytes
+PASS: tree serialize/parse roundtrip
+PASS: tree deterministic serialization
+
+All Phase 2 tests passed.
