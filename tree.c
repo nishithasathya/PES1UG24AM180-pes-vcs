@@ -15,6 +15,12 @@
 #include <string.h>
 #include <dirent.h>
 #include <sys/stat.h>
+#include <errno.h>
+#include <inttypes.h>
+
+#include "index.h"
+
+int object_write(ObjectType type, const void *data, size_t len, ObjectID *id_out);
 
 // ─── Mode Constants ─────────────────────────────────────────────────────────
 
@@ -83,6 +89,94 @@ static int compare_tree_entries(const void *a, const void *b) {
     return strcmp(((const TreeEntry *)a)->name, ((const TreeEntry *)b)->name);
 }
 
+static int load_index_for_tree(Index *index) {
+    index->count = 0;
+
+    FILE *f = fopen(INDEX_FILE, "r");
+    if (!f) return (errno == ENOENT) ? 0 : -1;
+
+    while (index->count < MAX_INDEX_ENTRIES) {
+        IndexEntry *entry = &index->entries[index->count];
+        char hex[HASH_HEX_SIZE + 1];
+        int rc = fscanf(f, "%o %64s %" SCNu64 " %u %511[^\n]\n",
+                        &entry->mode, hex, &entry->mtime_sec, &entry->size, entry->path);
+        if (rc == EOF) break;
+        if (rc != 5 || hex_to_hash(hex, &entry->hash) != 0) {
+            fclose(f);
+            return -1;
+        }
+        index->count++;
+    }
+
+    fclose(f);
+    return 0;
+}
+
+static int build_tree_level(const Index *index, const char *prefix, ObjectID *tree_id_out) {
+    Tree tree = {0};
+    char seen_dirs[MAX_TREE_ENTRIES][256];
+    int seen_count = 0;
+    size_t prefix_len = strlen(prefix);
+
+    for (int i = 0; i < index->count; i++) {
+        const char *path = index->entries[i].path;
+        if (prefix_len > 0) {
+            if (strncmp(path, prefix, prefix_len) != 0) continue;
+            path += prefix_len;
+        }
+
+        if (*path == '\0') continue;
+
+        const char *slash = strchr(path, '/');
+        if (!slash) {
+            if (tree.count >= MAX_TREE_ENTRIES) return -1;
+            TreeEntry *entry = &tree.entries[tree.count++];
+            entry->mode = index->entries[i].mode;
+            entry->hash = index->entries[i].hash;
+            snprintf(entry->name, sizeof(entry->name), "%s", path);
+            continue;
+        }
+
+        size_t dir_len = (size_t)(slash - path);
+        if (dir_len == 0 || dir_len >= sizeof(seen_dirs[0])) return -1;
+
+        char dirname[256];
+        memcpy(dirname, path, dir_len);
+        dirname[dir_len] = '\0';
+
+        int already_seen = 0;
+        for (int j = 0; j < seen_count; j++) {
+            if (strcmp(seen_dirs[j], dirname) == 0) {
+                already_seen = 1;
+                break;
+            }
+        }
+        if (already_seen) continue;
+
+        if (seen_count >= MAX_TREE_ENTRIES || tree.count >= MAX_TREE_ENTRIES) return -1;
+        snprintf(seen_dirs[seen_count++], sizeof(seen_dirs[0]), "%s", dirname);
+
+        char child_prefix[512];
+        snprintf(child_prefix, sizeof(child_prefix), "%s%s/", prefix, dirname);
+
+        ObjectID child_id;
+        if (build_tree_level(index, child_prefix, &child_id) != 0) return -1;
+
+        TreeEntry *entry = &tree.entries[tree.count++];
+        entry->mode = MODE_DIR;
+        entry->hash = child_id;
+        snprintf(entry->name, sizeof(entry->name), "%s", dirname);
+    }
+
+    void *raw = NULL;
+    size_t raw_len = 0;
+    if (tree_serialize(&tree, &raw, &raw_len) != 0) return -1;
+
+    int rc = object_write(OBJ_TREE, raw, raw_len, tree_id_out);
+    free(raw);
+    return rc;
+}
+
 // Serialize a Tree struct into binary format for storage.
 // Caller must free(*data_out).
 // Returns 0 on success, -1 on error.
@@ -130,8 +224,7 @@ int tree_serialize(const Tree *tree, void **data_out, size_t *len_out) {
 //
 // Returns 0 on success, -1 on error.
 int tree_from_index(ObjectID *id_out) {
-    // TODO: Implement recursive tree building
-    // (See Lab Appendix for logical steps)
-    (void)id_out;
-    return -1;
+    Index index;
+    if (load_index_for_tree(&index) != 0) return -1;
+    return build_tree_level(&index, "", id_out);
 }
