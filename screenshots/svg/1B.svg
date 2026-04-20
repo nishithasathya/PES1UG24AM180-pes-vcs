@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="144" viewBox="0 0 1400 144">
+  <rect width="100%" height="100%" fill="#0f172a"/>
+  <rect x="12" y="12" width="1376" height="120" rx="14" fill="#111827" stroke="#334155"/>
+  <text x="24" y="28" fill="#93c5fd" font-family="Menlo, Monaco, monospace" font-size="12">1B.txt</text>
+  <g font-family="Menlo, Monaco, monospace" font-size="16"><text x="24" y="40" fill="#e5e7eb">$ find .pes/objects -type f</text><text x="24" y="64" fill="#e5e7eb">.pes/objects/25/ef1fa07ea68a52f800dc80756ee6b7ae34b337afedb9b46a1af8e11ec4f476</text><text x="24" y="88" fill="#e5e7eb">.pes/objects/2a/594d39232787fba8eb7287418aec99c8fc2ecdaf5aaf2e650eda471e566fcf</text><text x="24" y="112" fill="#e5e7eb">.pes/objects/d5/8213f5dbe0629b5c2fa28e5c7d4213ea09227ed0221bbe9db5e5c4b9aafc12</text></g>
+</svg>
