@@ -1,0 +1,82 @@
+$ env LIBRARY_PATH=/Users/nishitha/Documents/Codex/2026-04-20-building-pes-vcs-a-version-control/PES1UG24AM180-pes-vcs/.local-lib make test-integration
+=== Running integration tests ===
+bash test_sequence.sh
+=== PES-VCS Integration Test ===
+
+--- Repository Initialization ---
+Initialized empty PES repository in .pes/
+PASS: .pes/objects exists
+PASS: .pes/refs/heads exists
+PASS: .pes/HEAD exists
+
+--- Staging Files ---
+Status after add:
+Staged changes:
+  staged:     file.txt
+  staged:     hello.txt
+
+Unstaged changes:
+  (nothing to show)
+
+Untracked files:
+  (nothing to show)
+
+
+--- First Commit ---
+Committed: 3b8b40028a79... Initial commit
+
+Log after first commit:
+commit 3b8b40028a790b74d3db3b67a79b5610f5bddc317ef5375bf12023eba5f94d45
+Author: Nishitha S. <PES1UG24AM180>
+Date:   1776659583
+
+    Initial commit
+
+
+--- Second Commit ---
+Committed: cdb474e80f7b... Update file.txt
+
+--- Third Commit ---
+Committed: 341cb2eb8930... Add farewell
+
+--- Full History ---
+commit 341cb2eb89309f9d549f7a2633a6a80f5d07c14d40538b13858717a97ee64fcb
+Author: Nishitha S. <PES1UG24AM180>
+Date:   1776659583
+
+    Add farewell
+
+commit cdb474e80f7b0804b773fb4a8dc92b0c4059a7b1bfc73c7e65bc40025af7656b
+Author: Nishitha S. <PES1UG24AM180>
+Date:   1776659583
+
+    Update file.txt
+
+commit 3b8b40028a790b74d3db3b67a79b5610f5bddc317ef5375bf12023eba5f94d45
+Author: Nishitha S. <PES1UG24AM180>
+Date:   1776659583
+
+    Initial commit
+
+
+--- Reference Chain ---
+HEAD:
+ref: refs/heads/main
+refs/heads/main:
+341cb2eb89309f9d549f7a2633a6a80f5d07c14d40538b13858717a97ee64fcb
+
+--- Object Store ---
+Objects created:
+      10
+.pes/objects/0b/d69098bd9b9cc5934a610ab65da429b525361147faa7b5b922919e9a23143d
+.pes/objects/10/1f28a12274233d119fd3c8d7c7216054ddb5605f3bae21c6fb6ee3c4c7cbfa
+.pes/objects/34/1cb2eb89309f9d549f7a2633a6a80f5d07c14d40538b13858717a97ee64fcb
+.pes/objects/3b/8b40028a790b74d3db3b67a79b5610f5bddc317ef5375bf12023eba5f94d45
+.pes/objects/58/a67ed1c161a4e89a110968310fe31e39920ef68d4c7c7e0d6695797533f50d
+.pes/objects/ab/5824a9ec1ef505b5480b3e37cd50d9c80be55012cabe0ca572dbf959788299
+.pes/objects/b1/7b838c5951aa88c09635c5895ef7e08f7fa1974d901ce282f30e08de0ccd92
+.pes/objects/cd/b474e80f7b0804b773fb4a8dc92b0c4059a7b1bfc73c7e65bc40025af7656b
+.pes/objects/d0/7733c25d2d137b7574be8c5542b562bf48bafeaa3829f61f75b8d10d5350f9
+.pes/objects/db/07a1451ca9544dbf66d769b505377d765efae7adc6b97b75cc9d2b3b3da6ff
+
+=== All integration tests completed ===
