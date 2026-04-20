@@ -1,0 +1,13 @@
+$ ../../pes init
+$ mkdir -p src
+$ echo "int main(void) { return 0; }" > src/main.c
+$ ../../pes add src/main.c
+$ ../../pes commit -m "Create nested tree"
+Initialized empty PES repository in .pes/
+Committed: a9937af53b99... Create nested tree
+
+$ xxd .pes/objects/22/b1f987b4be1a543d21d345e65325f5ccafa93fd28fda0b1c07dd62f38051bd | head -20
+00000000: 7472 6565 2034 3600 3130 3036 3434 206d  tree 46.100644 m
+00000010: 6169 6e2e 6300 fd8a 0f23 eb49 4c98 e85b  ain.c....#.IL..[
+00000020: 3819 a691 d2aa 6a5c c7ff 2d65 263f cf93  8.....j\..-e&?..
+00000030: f35c 8639 d7c7                           .\.9..
